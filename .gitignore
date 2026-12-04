@@ -1,1 +1,6 @@
 node_modules/
+.wrangler/
+.dev.vars
+# paid course PDFs: kept out of the public repo, deployed from local copy
+courses/dl/*.pdf
+mahjong_101_guide.pdf

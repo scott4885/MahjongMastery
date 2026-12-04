@@ -1,3 +1,6 @@
+// API base URL — same origin (Cloudflare Worker)
+const API_BASE = ''; // same-origin: served by the Cloudflare Worker (src/worker.js)
+
 // Hamburger menu toggle
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
@@ -42,9 +45,11 @@ const focusLeadForm = (message) => {
 if (leadForm) leadForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const email = event.target.email.value;
+  const submitBtn = event.target.querySelector('button[type="submit"]');
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
 
   try {
-    const response = await fetch("/api/subscribe", {
+    const response = await fetch(`${API_BASE}/api/subscribe`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, source: "lead_form" }),
@@ -59,14 +64,15 @@ if (leadForm) leadForm.addEventListener("submit", async (event) => {
       fbq('track', 'Lead');
     }
 
-    window.location.href = "/courses/free-tile-guide.html";
+    showToast("🎉 Thanks! Check your inbox for the free guide.");
+    event.target.reset();
     return;
   } catch (error) {
     console.error("Lead capture error:", error);
     showToast("Oops! Please try again in a moment.");
+  } finally {
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Me the Free Guide'; }
   }
-
-  event.target.reset();
 });
 
 const buttons = document.querySelectorAll("button[data-product-id]");
@@ -82,8 +88,12 @@ buttons.forEach((button) => {
       return;
     }
 
+    const origText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Loading...';
+
     try {
-      const response = await fetch("/api/create-checkout-session", {
+      const response = await fetch(`${API_BASE}/api/create-checkout-session`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ priceId: productId }),
@@ -103,6 +113,8 @@ buttons.forEach((button) => {
     } catch (error) {
       console.error("Stripe checkout error:", error);
       alert("Something went wrong. Please try again.");
+      button.disabled = false;
+      button.textContent = origText;
     }
   });
 });
