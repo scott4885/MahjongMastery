@@ -29,7 +29,8 @@ products/    guide sources (Markdown), FORMAT.md, RULES.md
 social/      posts.json
 ads/         creative.json
 tools/       build, deploy, smoke test, post queue, Meta ads
-vendor/      Joker & Bloom tile artwork (MIT)
+art/         tiles/: the Mahjong Mastery tile set (built by tools/gen-tiles.mjs)
+vendor/      Joker & Bloom tile artwork (MIT), source of the crak and wind glyphs in art/tiles/
 docs/        factory playbook, research, weekly reviews
 ```
 

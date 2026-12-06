@@ -40,7 +40,7 @@ Rules the funnel follows, because the earlier version broke them:
 | Guides and free worksheets | `products/src/*.md` (format: `products/FORMAT.md`, facts: `products/RULES.md`) | `npm run build:products` then deploy |
 | Social posts | `social/posts.json` | `npm run build:social`, deploy, `node tools/enqueue-posts.mjs` |
 | Ads | `ads/creative.json` | `node tools/build-social.mjs --ads`, deploy, `node tools/meta-ads.mjs --create` (creates PAUSED) |
-| Tile artwork | `vendor/joker-bloom/` (MIT) | used by the product and social builders, copied to `site/tiles/` |
+| Tile artwork | `tools/gen-tiles.mjs` writes `art/tiles/` (original set; crak and wind glyphs adapted from `vendor/joker-bloom/`, MIT) | `npm run build:tiles`; used by the product and social builders, copied to `site/tiles/` |
 | Secrets | Worker secrets; local copies of two in `.dev.vars` (gitignored) | `npx wrangler secret put NAME` |
 
 ## The loops

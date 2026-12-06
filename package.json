@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "build:products": "node tools/build-products.mjs",
-    "build:social": "node tools/build-social.mjs",
+    "build:tiles": "node tools/gen-tiles.mjs",
+    "build:social":"node tools/build-social.mjs",
     "dev": "wrangler dev",
     "deploy": "node tools/deploy.mjs",
     "test": "node --test test/"

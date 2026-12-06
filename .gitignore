@@ -10,3 +10,4 @@ products/src/*
 !products/src/read-the-card-worksheet.md
 !products/src/tile-buying-guide.md
 !products/src/charleston-pass-or-keep.md
+.tmp/

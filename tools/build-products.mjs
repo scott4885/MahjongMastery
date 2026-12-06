@@ -32,9 +32,9 @@ export function findBrowser() {
 
 // ---------- tiles ----------
 
-// Tile faces are the Joker & Bloom "clear" set (MIT, see vendor/joker-bloom/LICENSE).
+// Tile faces are the original Mahjong Mastery set in art/tiles/ (built by tools/gen-tiles.mjs, see art/tiles/README.md).
 // Each page carries the set once as SVG symbols (tileDefs) and every tile is a <use> of one.
-const TILE_DIR = join(ROOT, "vendor", "joker-bloom", "clear");
+const TILE_DIR = join(ROOT, "art", "tiles");
 const SUITS = { B: ["bam", "Bam"], C: ["crak", "Crak"], D: ["dot", "Dot"] };
 const HONORS = {
   N: ["wind-north", "North wind"], E: ["wind-east", "East wind"], W: ["wind-west", "West wind"], S: ["wind-south", "South wind"],
@@ -61,7 +61,7 @@ export function tileDefs() {
       .filter((f) => f.endsWith(".svg"))
       .map((f) => {
         const inner = /<svg[^>]*>([\s\S]*)<\/svg>/.exec(readFileSync(join(TILE_DIR, f), "utf8"));
-        if (!inner) throw new Error(`vendor tile ${f} is not a plain SVG`);
+        if (!inner) throw new Error(`tile ${f} is not a plain SVG`);
         return `<symbol id="jb-${f.slice(0, -4)}" viewBox="0 0 60 80">${inner[1]}</symbol>`;
       });
     defsCache = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${symbols.join("")}</defs></svg>`;

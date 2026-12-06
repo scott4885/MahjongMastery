@@ -1,3 +1,11 @@
+Mahjong Mastery tile artwork
+
+These 44 SVG tiles are original Mahjong Mastery artwork in the "heirloom" style, drawn for winningatmahjong.shop.
+
+Two groups of glyph paths were adapted (rounded, recolored and transformed) from the MIT-licensed Joker & Bloom tile set: the wan character on every crak tile, and the small wind characters on the wind tiles. Everything else is original to this set. The MIT notice for the adapted paths follows.
+
+-----
+
 MIT License
 
 Copyright (c) 2026 Joker & Bloom

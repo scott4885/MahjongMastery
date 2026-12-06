@@ -1,0 +1,3 @@
+These 44 SVG files are original Mahjong Mastery tile drawings in the "heirloom" style, drawn for this project.
+Two groups of glyph paths were adapted (rounded, recolored and transformed) from the MIT-licensed Joker & Bloom set in vendor/joker-bloom: the wan character on every crak tile, and the small wind characters on the wind tiles. Everything else is original to this set, including the index numerals and letters, the large wind letters, the JOKER lettering and the brush-drawn crak numerals.
+Palette: face #ffffff with edge #d6cdb9 and rim #e4dccb; greens #1b4332, #2d6a4f, #5b8c5a and #a7cdb0; reds #b3261e, #7f1d17, #c64a62, #e8a3ae and #f8dfe2; golds #b7791f and #d9a441; blues #1d4e89 and #7397c8; cream #fbf3e2; ink #1f2a25.
