@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Get your downloads again | Mahjong Mastery</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-89BWJZMEHK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-89BWJZMEHK');
+  </script>
+  <script src="/config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/"><span class="logo-mark">M</span><span>Mahjong Mastery</span></a>
+      <div class="nav-actions"><a class="btn small-btn" href="/#guides">Guides</a></div>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container narrow">
+        <h1>Get your downloads again</h1>
+        <p class="subhead">Enter the email you bought with. If we find a purchase, we email fresh download links to that address.</p>
+        <div class="notice warn" id="expired" hidden style="margin-bottom:1.4rem;">That download link is no longer valid. Request fresh links below.</div>
+        <div class="lead-card">
+          <form class="lead-form" id="resendForm" novalidate>
+            <input type="email" name="email" placeholder="The email you bought with" autocomplete="email" required aria-label="Email address" />
+            <button type="submit" class="btn primary">Email my links</button>
+            <p class="form-error" role="alert"></p>
+          </form>
+          <p class="fine-print" id="resendMsg"></p>
+        </div>
+        <p class="muted" style="margin-top:1.6rem;">Bought with a different email, or still stuck? Write to <a href="mailto:winningatmahjong@gmail.com">winningatmahjong@gmail.com</a> and we will sort it out.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="/">Mahjong Mastery</a> &middot; <a href="/downloads">Downloads</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms and refunds</a></p>
+      <p class="disclaimer">Mahjong Mastery is an independent publisher. It is not affiliated with or endorsed by the National Mah Jongg League. The official card is sold separately by the League and is not reproduced in our guides.</p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+  <script>
+    if (new URLSearchParams(location.search).get("expired")) document.getElementById("expired").hidden = false;
+    document.getElementById("resendForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var form = e.target, btn = form.querySelector("button"), err = form.querySelector(".form-error"), msg = document.getElementById("resendMsg");
+      err.textContent = ""; msg.textContent = ""; btn.disabled = true; btn.textContent = "Sending...";
+      try {
+        var res = await fetch("/api/resend-downloads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: form.email.value }) });
+        var data = await res.json().catch(function () { return {}; });
+        if (!res.ok) throw new Error(data.error || "Please try again in a moment.");
+        msg.textContent = data.message;
+        form.reset();
+      } catch (ex) { err.textContent = ex.message; }
+      btn.disabled = false; btn.textContent = "Email my links";
+    });
+  </script>
+</body>
+</html>

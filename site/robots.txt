@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dl/
+Disallow: /api/
+Disallow: /admin
+Disallow: /success
+Disallow: /thanks
+Sitemap: https://winningatmahjong.shop/sitemap.xml

@@ -1,0 +1,207 @@
+[
+  {
+    "slug": "001-no-jokers-in-charleston",
+    "template": "tip", "theme": "green", "kicker": "Charleston rule",
+    "headline": "You can never pass a joker in the Charleston.",
+    "lines": ["It is a rule, not just good advice. If a joker lands in your hand, it stays there."],
+    "tiles": ["J"],
+    "caption": "A quick one for your next game: jokers are never passed during the Charleston. Not on the first pass, not on a blind pass, not on the courtesy pass.\n\nSo if you are dealt one, smile and build around it.\n\nWant the card to make sense too? Free printable worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongtips #charleston #learnmahjong"
+  },
+  {
+    "slug": "002-myth-joker-pair",
+    "template": "myth", "theme": "cream", "kicker": "Joker myth or fact",
+    "myth": "A joker can finish a pair.",
+    "fact": "Jokers only work in groups of three or more identical tiles. Never in a pair, never as a single.",
+    "caption": "This one trips up a lot of new players.\n\nA joker can stand in for a tile in a pung (3), kong (4), quint (5) or sextet (6). It can never be part of a pair or stand alone as a single tile.\n\nThat is why pairs are the hardest part of most hands, and why you plan for them first.\n\nFree worksheet, Read the Card in 10 Minutes: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongtips #jokers #learnmahjong"
+  },
+  {
+    "slug": "003-first-charleston-order",
+    "template": "steps", "theme": "green", "kicker": "The first Charleston",
+    "headline": "Three passes, always in this order.",
+    "steps": ["Right: 3 tiles to the player on your right", "Across: 3 tiles to the player facing you", "Left: 3 tiles to the player on your left"],
+    "lines": ["Say it out loud until it sticks: right, across, left."],
+    "caption": "The first Charleston is always played, and it always goes right, across, left. Three tiles each time.\n\nSave this one for game night.\n\nFree printable worksheet on reading the card: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #charleston #mahjongforbeginners #learnmahjong"
+  },
+  {
+    "slug": "004-card-colors",
+    "template": "tip", "theme": "cream", "kicker": "Reading the card",
+    "headline": "The colors on the card do not name a suit.",
+    "lines": ["They show how many different suits a hand uses. One color means one suit. Three colors means three suits. You choose which."],
+    "caption": "If a line on the card is printed in one color, the whole hand is in one suit, and it can be any suit you like. Two colors means two different suits. Three colors, three suits.\n\nThe color never means Bams or Craks or Dots in particular.\n\nThis is the first thing our free worksheet explains: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongcard #mahjongforbeginners #learnmahjong"
+  },
+  {
+    "slug": "005-quiz-pass-three",
+    "template": "quiz", "theme": "green", "kicker": "Pass or keep?",
+    "headline": "First Charleston. Which three would you pass?",
+    "tiles": ["2B 2B 4B 4B 6B 8B", "3C 7C", "1D 9D", "N F J"],
+    "ask": "Comment your three tiles",
+    "caption": "Thirteen tiles, and you have to pass three to the right.\n\nOne reasonable answer: the even Bams are clearly the strongest part of this hand, so keep them with the Flower. The joker cannot be passed. That leaves 3 Crak, 7 Crak, 1 Dot, 9 Dot and North to choose from.\n\nWhat would you send? Tell us below.\n\nFree worksheet on reading the card: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #charleston #mahjongpractice #learnmahjong"
+  },
+  {
+    "slug": "006-myth-call-for-pair",
+    "template": "myth", "theme": "cream", "kicker": "Calling myth or fact",
+    "myth": "You can call a discard to make a pair.",
+    "fact": "You can call only for a group of three or more identical tiles, unless that tile gives you Mahjong.",
+    "caption": "You may call a discarded tile to complete a pung, kong, quint or sextet and expose it.\n\nYou may not call for a pair or a single. The one exception: if the tile completes your whole hand, you can call it for Mahjong, whatever it completes.\n\nMore plain-English rules in the free worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongrules #mahjongtips #learnmahjong"
+  },
+  {
+    "slug": "007-x-and-c",
+    "template": "tip", "theme": "green", "kicker": "Reading the card",
+    "headline": "X means exposed. C means concealed.",
+    "lines": ["X: you may call discards and show groups as you build.", "C: no calling until the one tile that gives you Mahjong."],
+    "caption": "On every line of the card you will see an X or a C.\n\nX hands can be built in the open by calling discards. C hands must stay hidden on your rack: the only discard you can take is the one that makes Mahjong.\n\nCheck that letter before you fall in love with a hand.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongcard #mahjongtips #learnmahjong"
+  },
+  {
+    "slug": "008-second-charleston",
+    "template": "steps", "theme": "gold", "kicker": "The second Charleston",
+    "headline": "It runs the other way, unless someone stops it.",
+    "steps": ["Left: 3 tiles", "Across: 3 tiles", "Right: 3 tiles"],
+    "lines": ["Any one player can say no, and it is skipped."],
+    "caption": "The second Charleston is optional. Unless a player stops it, the passes go left, across, right: the reverse of the first.\n\nIf your hand already has a clear direction, you are allowed to stop it. Nobody needs a reason.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #charleston #mahjongrules #learnmahjong"
+  },
+  {
+    "slug": "009-joker-exchange",
+    "template": "tip", "theme": "cream", "kicker": "Joker exchange",
+    "headline": "See a joker in someone's exposure? You may be able to take it.",
+    "lines": ["On your turn, trade the real tile it stands for and the joker is yours."],
+    "tiles": ["7C 7C J"],
+    "caption": "If a joker is sitting in any exposed group on the table, including your own, you can swap it for the tile it represents.\n\nIn the picture, the joker is standing in for a 7 Crak. Hold a 7 Crak? On your turn, after you draw or call, hand it over and take the joker.\n\nThis is a standard rule, not a house rule.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #jokers #mahjongrules #learnmahjong"
+  },
+  {
+    "slug": "010-myth-discarded-joker",
+    "template": "myth", "theme": "green", "kicker": "Joker myth or fact",
+    "myth": "If someone discards a joker, you can call it.",
+    "fact": "A discarded joker is dead. Nobody can pick it up.",
+    "caption": "Jokers can be discarded, and sometimes late in a hand it is the safest tile you have, because no one can call it.\n\nOnce it hits the table it is out of play for everyone.\n\nFree worksheet on reading the card: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #jokers #mahjongtips #learnmahjong"
+  },
+  {
+    "slug": "011-first-game-checklist",
+    "template": "steps", "theme": "cream", "kicker": "Hosting your first game",
+    "headline": "What you need on the table.",
+    "steps": ["An American set: 152 tiles, with 8 jokers", "Four racks", "Two dice", "This year's card for each player"],
+    "lines": ["Send this to the friend who keeps saying she wants to learn."],
+    "caption": "Starting a game night? Here is the short list.\n\nAn American Mahjong set has 152 tiles including 8 jokers and 8 flowers. A Chinese or Japanese set usually will not work, because it does not come with the 8 jokers. Each player needs her own copy of the current card.\n\nShare this with your future fourth player.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongnight #mahjongforbeginners #learnmahjong"
+  },
+  {
+    "slug": "012-soap-is-zero",
+    "template": "tip", "theme": "green", "kicker": "Tile trivia that matters",
+    "headline": "The white dragon is also the zero.",
+    "lines": ["Players call it soap. When a hand on the card needs a 0, this is the tile."],
+    "tiles": ["SOAP"],
+    "caption": "The white dragon has two jobs. It is a dragon, and it is the zero whenever a hand calls for one.\n\nIt is nicknamed soap. On many sets it does look a bit like a little bar of soap.\n\nFree worksheet, Read the Card in 10 Minutes: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongtiles #mahjongforbeginners #learnmahjong"
+  },
+  {
+    "slug": "013-dragons-match-suits",
+    "template": "tip", "theme": "cream", "kicker": "Know your dragons",
+    "headline": "Each dragon belongs to a suit.",
+    "lines": ["Red goes with Craks. Green goes with Bams. White (soap) goes with Dots."],
+    "tiles": ["RD 5C", "GD 5B", "SOAP 5D"],
+    "caption": "When the card asks for a dragon that matches your suit, this is the pairing.\n\nRed dragon with Craks. Green dragon with Bams. White dragon, the soap, with Dots.\n\nSave it. You will want it mid-game.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongtiles #mahjongtips #learnmahjong"
+  },
+  {
+    "slug": "014-quiz-can-she-call",
+    "template": "quiz", "theme": "gold", "kicker": "Can she call it?",
+    "headline": "She needs one more 5 Dot for a pair. Someone discards it. She still needs two other tiles.",
+    "tiles": ["5D"],
+    "ask": "Yes or no?",
+    "caption": "Answer: no.\n\nA discard can be called for a pair only when it completes the whole hand for Mahjong. She still needs two more tiles, so she has to let it go and hope to draw one herself.\n\nThis is why pairs get planned first.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongrules #mahjongquiz #learnmahjong"
+  },
+  {
+    "slug": "015-blind-pass",
+    "template": "tip", "theme": "green", "kicker": "Charleston move",
+    "headline": "Short on tiles to give away? Use a blind pass.",
+    "lines": ["On the last pass of a Charleston you may pass along one, two or all three of the tiles you were just handed, without looking at them."],
+    "caption": "The blind pass is allowed on the last pass of the first Charleston (the left pass) and the last pass of the second (the right pass).\n\nInstead of giving up tiles you want, you forward some or all of the tiles coming to you, sight unseen.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #charleston #mahjongtips #learnmahjong"
+  },
+  {
+    "slug": "016-a-turn",
+    "template": "steps", "theme": "cream", "kicker": "How a turn works",
+    "headline": "Every turn has the same beats.",
+    "steps": ["Draw a tile from the wall (or call the last discard)", "If you can, swap for an exposed joker", "Discard one tile and say its name"],
+    "lines": ["Then play moves to the right."],
+    "caption": "Worried about holding up the table? A turn is only three beats.\n\nDraw. Swap for a joker if you have the matching tile. Discard and name it out loud.\n\nPlay passes to the player on your right.\n\nFree worksheet on reading the card: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongforbeginners #mahjongrules #learnmahjong"
+  },
+  {
+    "slug": "017-152-tiles",
+    "template": "steps", "theme": "green", "kicker": "Count your set",
+    "headline": "An American set has 152 tiles.",
+    "steps": ["108 suit tiles: Bams, Craks and Dots, 1 to 9, four of each", "16 winds and 12 dragons", "8 flowers", "8 jokers"],
+    "caption": "Buying a used set, or inherited one? Count it.\n\n108 suit tiles, 16 winds, 12 dragons, 8 flowers and 8 jokers make 152. Many sets also include a few spare tiles. Leave those in the box.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongtiles #mahjongset #learnmahjong"
+  },
+  {
+    "slug": "018-exposures-are-information",
+    "template": "tip", "theme": "cream", "kicker": "Table reading",
+    "headline": "Every exposure tells you something.",
+    "lines": ["Two exposed groups in the same suit? Tiles in that suit just became risky to throw."],
+    "tiles": ["4B 4B 4B", "6B 6B J"],
+    "caption": "When a player puts tiles on top of her rack, she is showing you part of her hand.\n\nLook at what is exposed before you discard. If she is clearly collecting Bams, think twice about the Bam in your hand.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongstrategy #mahjongtips #learnmahjong"
+  },
+  {
+    "slug": "019-courtesy-pass",
+    "template": "tip", "theme": "gold", "kicker": "After the Charleston",
+    "headline": "One last trade: the courtesy pass.",
+    "lines": ["You and the player across from you may swap up to three tiles. Each of you names a number, the smaller one wins, and it can be zero."],
+    "caption": "After the Charleston is finished, there is one optional exchange with the player sitting across from you.\n\nEach of you says how many tiles you would like to trade, from zero to three. You trade the smaller number.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #charleston #mahjongrules #learnmahjong"
+  },
+  {
+    "slug": "020-wall-game",
+    "template": "tip", "theme": "green", "kicker": "Good to know",
+    "headline": "No winner? That is a wall game.",
+    "lines": ["When the wall runs out and nobody has called Mahjong, nobody pays. Late in a hand, playing safe to reach a wall game is a real choice."],
+    "caption": "Not every hand has a winner. If the last tile is drawn and discarded and no one has Mahjong, the hand ends as a wall game and no one pays.\n\nIf your own hand is far from finished near the end, discarding safely is often smarter than chasing it.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongstrategy #mahjongtips #learnmahjong"
+  },
+  {
+    "slug": "021-quiz-joker-swap",
+    "template": "quiz", "theme": "cream", "kicker": "What can you do?",
+    "headline": "An opponent has this exposed. You are holding a 3 Dot, and it is your turn.",
+    "tiles": ["3D 3D 3D J"],
+    "ask": "Comment your move",
+    "caption": "Answer: after you draw, trade your 3 Dot for her joker.\n\nThe joker is standing in for a 3 Dot, and you hold the real tile. You take the joker and can use it straight away in your own hand, in any group of three or more identical tiles.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #jokers #mahjongquiz #learnmahjong"
+  },
+  {
+    "slug": "022-solo-practice",
+    "template": "steps", "theme": "green", "kicker": "15-minute solo practice",
+    "headline": "Get better between game nights.",
+    "steps": ["Deal yourself 13 tiles", "Find two hands on your card that fit them", "Choose three tiles you would pass", "Draw ten tiles, one at a time, and discard"],
+    "lines": ["Did your hand get closer? Deal again."],
+    "caption": "You do not need three other people to practice.\n\nDeal 13 tiles, find two possible hands on your card, pick your three passes, then draw and discard ten times. Fifteen minutes, a few times a week.\n\nFree worksheet on reading the card: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongpractice #mahjongtips #learnmahjong"
+  },
+  {
+    "slug": "023-east-starts",
+    "template": "tip", "theme": "cream", "kicker": "Starting the hand",
+    "headline": "East gets 14 tiles. Everyone else gets 13.",
+    "lines": ["After the Charleston, East starts play by discarding one tile. No draw first."],
+    "caption": "The dealer is called East. She takes 14 tiles and the other three players take 13.\n\nOnce the Charleston is done, East begins the game by discarding, which brings her down to 13 like everyone else.\n\nFree worksheet: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #mahjongforbeginners #mahjongrules #learnmahjong"
+  },
+  {
+    "slug": "024-myth-must-do-second",
+    "template": "myth", "theme": "green", "kicker": "Charleston myth or fact",
+    "myth": "You have to play the second Charleston.",
+    "fact": "It happens unless a player stops it. One no is enough.",
+    "caption": "The first Charleston is required. The second is not.\n\nIf you like your hand after the first three passes, say you would like to stop. That is part of the game, not bad manners.\n\nFree worksheet, Read the Card in 10 Minutes: winningatmahjong.shop/free-guide",
+    "hashtags": "#americanmahjong #mahjong #mahjongg #charleston #mahjongrules #learnmahjong"
+  }
+]

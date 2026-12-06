@@ -1,26 +1,17 @@
 {
-  "name": "mahjongmastery",
-  "version": "1.0.0",
-  "description": "Master Mahjong - Tips and Strategies for winning more lines - Beginner to Advanced",
-  "main": "server.js",
+  "name": "winningatmahjong",
+  "version": "2.0.0",
+  "private": true,
+  "description": "winningatmahjong.shop: Cloudflare Worker, funnel pages, product sources and the content factory",
+  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:products": "node tools/build-products.mjs",
+    "build:social": "node tools/build-social.mjs",
+    "dev": "wrangler dev",
+    "deploy": "node tools/deploy.mjs",
+    "test": "node --test test/"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/scott4885/MahjongMastery.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/scott4885/MahjongMastery/issues"
-  },
-  "homepage": "https://github.com/scott4885/MahjongMastery#readme",
-  "dependencies": {
-    "express": "^4.18.2",
-    "stripe": "^20.3.1"
+  "devDependencies": {
+    "marked": "^15.0.12"
   }
 }

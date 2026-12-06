@@ -1,0 +1,84 @@
+{
+  "charleston-pass-or-keep": {
+    "title": "Charleston: Pass or Keep?",
+    "subtitle": "A one-page decision guide",
+    "kind": "worksheet",
+    "pages": 2,
+    "words": 539,
+    "chapters": [
+      "The order of the passes",
+      "Pass or keep, step by step",
+      "Try it: three racks"
+    ]
+  },
+  "read-the-card-worksheet": {
+    "title": "Read the Card in 10 Minutes",
+    "subtitle": "A printable worksheet for any year's card",
+    "kind": "worksheet",
+    "pages": 3,
+    "words": 911,
+    "chapters": [
+      "How the card is laid out",
+      "Decode a line",
+      "Your turn"
+    ]
+  },
+  "tile-buying-guide": {
+    "title": "The Tile Buying Guide",
+    "subtitle": "How to choose an American Mahjong set you will not regret",
+    "kind": "guide",
+    "pages": 23,
+    "words": 4797,
+    "chapters": [
+      "The three types of mahjong sets",
+      "Tile materials",
+      "Tile size and readability",
+      "Numbers, colours and clarity",
+      "Racks and pushers",
+      "Carrying case and storage",
+      "What to look for when buying used",
+      "Budget guide",
+      "A sensible starter setup",
+      "Quick buyer checklist"
+    ]
+  },
+  "winning-cheat-sheet": {
+    "title": "The Winning Cheat Sheet",
+    "subtitle": "Table-side reference",
+    "kind": "worksheet",
+    "pages": 4,
+    "words": 673,
+    "chapters": [
+      "FAST: four questions",
+      "Is my hand still alive?",
+      "The Charleston",
+      "Calling a discard",
+      "Jokers",
+      "Paying"
+    ]
+  },
+  "winning-quick": {
+    "title": "Winning Quick",
+    "subtitle": "The FAST Framework",
+    "kind": "guide",
+    "pages": 35,
+    "words": 6898,
+    "chapters": [
+      "The Winning Quick Mindset",
+      "Pick Hands You Can Finish",
+      "The FAST Framework",
+      "Charleston Strategy",
+      "Exposure Strategy for Beginners",
+      "Joker Rules That Help You Win",
+      "How to Know You Are on the Wrong Hand",
+      "Defense: Win More by Losing Less",
+      "Beginner-Friendly Hand Types",
+      "The Turn-by-Turn Checklist",
+      "Dallas / Blanks Add-On (Variant)",
+      "7-Day Practice Plan",
+      "Common Mistakes and the Fix",
+      "Bonus Pages",
+      "Your Action Plan"
+    ]
+  }
+}

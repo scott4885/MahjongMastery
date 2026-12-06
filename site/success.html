@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Thank you | Mahjong Mastery</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-89BWJZMEHK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-89BWJZMEHK');
+  </script>
+  <script src="/config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/"><span class="logo-mark">M</span><span>Mahjong Mastery</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container narrow">
+        <h1>Thank you. Your guides are ready.</h1>
+        <p class="subhead" id="status">Loading your downloads...</p>
+        <div id="downloads"></div>
+        <div class="notice" id="emailNote" hidden>We also emailed these links to <strong id="emailDisplay"></strong>, so you always have them.</div>
+
+        <div class="offer" id="upgrade" hidden style="margin-top:2.2rem;">
+          <span class="badge">For you, as a customer</span>
+          <h2>Complete the set</h2>
+          <p>Add <span id="upgradeGuides"></span> for the Complete Set price minus what you just paid.</p>
+          <p style="margin:1rem 0;"><span class="price-was" id="upgradeList"></span><span class="price" id="upgradePrice"></span></p>
+          <button class="btn primary big block" id="upgradeBtn">Add the rest of the guides</button>
+          <p class="fine-print center">Same 30-day refund. The new guides arrive by email as well.</p>
+        </div>
+
+        <p class="muted" style="margin-top:2rem;">Need help? Email <a href="mailto:winningatmahjong@gmail.com">winningatmahjong@gmail.com</a>. Lost your links later? Use the <a href="/downloads">downloads page</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="/">Mahjong Mastery</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms and refunds</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+  <script>
+    (async function () {
+      var sessionId = new URLSearchParams(location.search).get("session_id");
+      var status = document.getElementById("status");
+      var box = document.getElementById("downloads");
+      var usd = function (cents) { return "$" + (cents % 100 ? (cents / 100).toFixed(2) : cents / 100); };
+      var fail = function (msg) { status.textContent = msg; };
+      if (!sessionId) return fail("We could not find a purchase on this page. If you just bought, check your email for the download links.");
+      try {
+        var res = await fetch("/api/get-purchase?session_id=" + encodeURIComponent(sessionId));
+        var data = await res.json();
+        if (!res.ok || !data.items || !data.items.length) return fail("We could not load your downloads here. Your links are in your email, and you can request them again on the downloads page.");
+        status.textContent = "Download them below. Save the PDFs somewhere easy to find.";
+        data.items.forEach(function (item) {
+          var div = document.createElement("div");
+          div.className = "download-item";
+          var h = document.createElement("h3"); h.textContent = item.name; div.appendChild(h);
+          var s = document.createElement("p"); s.className = "muted"; s.textContent = item.subtitle || ""; div.appendChild(s);
+          var links = document.createElement("div"); links.className = "links";
+          item.links.forEach(function (l, i) {
+            var a = document.createElement("a");
+            a.className = "btn small-btn" + (i === 0 ? " primary" : "");
+            a.href = l.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = l.label;
+            links.appendChild(a);
+          });
+          div.appendChild(links);
+          box.appendChild(div);
+        });
+        if (data.email) {
+          document.getElementById("emailDisplay").textContent = data.email;
+          document.getElementById("emailNote").hidden = false;
+        }
+        // Report the sale once per session id.
+        var key = "wam_purchase_" + sessionId;
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, "1");
+          WAMApp.pixel("Purchase", { value: data.amount / 100, currency: "USD" }, sessionId);
+          WAMApp.ga("purchase", { transaction_id: sessionId, value: data.amount / 100, currency: "USD" });
+        }
+        if (data.upgrade) {
+          document.getElementById("upgradeGuides").textContent = data.upgrade.guides.join(", ");
+          document.getElementById("upgradeList").textContent = usd(data.upgrade.list);
+          document.getElementById("upgradePrice").textContent = usd(data.upgrade.amount);
+          var btn = document.getElementById("upgradeBtn");
+          btn.dataset.session = sessionId;
+          btn.addEventListener("click", async function () {
+            btn.disabled = true; btn.textContent = "Loading...";
+            WAMApp.beacon("cta", "complete-set");
+            try {
+              var r = await fetch("/api/create-checkout-session", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ offer: "complete-set", session_id: sessionId, vid: WAMApp.vid }),
+              });
+              var d = await r.json();
+              if (!r.ok || !d.url) throw new Error(d.error || "Could not start checkout.");
+              location.href = d.url;
+            } catch (e) {
+              WAMApp.showToast(e.message);
+              btn.disabled = false; btn.textContent = "Add the rest of the guides";
+            }
+          });
+          document.getElementById("upgrade").hidden = false;
+          WAMApp.beacon("offer_view", "success:complete-set");
+        }
+      } catch (e) {
+        fail("We could not load your downloads here. Your links are in your email, and you can request them again on the downloads page.");
+      }
+    })();
+  </script>
+</body>
+</html>

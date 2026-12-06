@@ -3,9 +3,24 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": ".",
+    "directory": "site",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/webhook", "/health", "/.netlify/functions/*"]
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "STORE", "class_name": "Store" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "SITE_URL": "https://winningatmahjong.shop",
+    // Marketing emails (the drip) only send once this is filled in. CAN-SPAM requires it.
+    "POSTAL_ADDRESS": "",
+    "META_PIXEL_ID": "",
+    "META_PAGE_ID": "950729831465641",
+    "META_IG_ID": "17841480671870490",
+    "META_GRAPH_VERSION": "v27.0"
   },
   "observability": { "enabled": true }
 }

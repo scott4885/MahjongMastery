@@ -1,6 +1,12 @@
 node_modules/
 .wrangler/
 .dev.vars
-# paid course PDFs: kept out of the public repo, deployed from local copy
-courses/dl/*.pdf
-mahjong_101_guide.pdf
+.env
+.env.*
+# This repo is public. Paid content stays on disk only and is deployed from the local copy.
+# Once the repo is private, the two products/src lines below can go so the guide sources are versioned.
+site/_protected/
+products/src/*
+!products/src/read-the-card-worksheet.md
+!products/src/tile-buying-guide.md
+!products/src/charleston-pass-or-keep.md

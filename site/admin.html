@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Funnel dashboard | Mahjong Mastery</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/"><span class="logo-mark">M</span><span>Funnel dashboard</span></a>
+      <div class="nav-actions">
+        <select id="days" class="btn small-btn" aria-label="Period">
+          <option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option>
+        </select>
+        <button class="btn small-btn" id="signout" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="lead-card narrow" id="login">
+        <h3>Admin token</h3>
+        <form class="lead-form" id="loginForm">
+          <input type="password" id="token" placeholder="Paste the admin token" autocomplete="off" required style="flex:1 1 240px;font:inherit;padding:0.9rem 1rem;border-radius:10px;border:2px solid var(--line);min-height:48px;" />
+          <button class="btn primary" type="submit">Open</button>
+          <p class="form-error" id="loginError" role="alert"></p>
+        </form>
+        <p class="fine-print">The token stays in this browser tab only.</p>
+      </div>
+
+      <div id="dash" hidden>
+        <h2>Funnel</h2>
+        <div class="stat-grid" id="funnel"></div>
+        <h2>Switches</h2>
+        <p id="switches" style="margin-bottom:1.5rem;"></p>
+        <h2>By source</h2>
+        <div class="table-wrap"><table id="sources"></table></div>
+        <h2>Pages</h2>
+        <div class="table-wrap"><table id="pages"></table></div>
+        <h2>By day</h2>
+        <div class="table-wrap"><table id="daily"></table></div>
+        <h2>Recent orders</h2>
+        <div class="table-wrap"><table id="orders"></table></div>
+        <h2>Email</h2>
+        <div class="table-wrap"><table id="email"></table></div>
+        <h2>Social queue</h2>
+        <div class="table-wrap"><table id="posts"></table></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var usd = function (c) { return "$" + ((c || 0) / 100).toFixed(2); };
+      var pct = function (a, b) { return b ? (100 * a / b).toFixed(1) + "%" : "n/a"; };
+      var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      var table = function (id, head, rows) {
+        $(id).innerHTML = "<thead><tr>" + head.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          (rows.length ? rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("")
+            : '<tr><td colspan="' + head.length + '">Nothing recorded in this period.</td></tr>') + "</tbody>";
+      };
+      var api = async function (path) {
+        var res = await fetch("/api/admin/" + path, { headers: { Authorization: "Bearer " + sessionStorage.getItem("wam_admin") } });
+        if (res.status === 401) throw new Error("That token was not accepted.");
+        if (!res.ok) throw new Error("The dashboard could not load (" + res.status + ").");
+        return res.json();
+      };
+
+      async function load() {
+        var d, posts;
+        try {
+          d = await api("stats?days=" + $("days").value);
+          posts = await api("posts");
+        } catch (e) {
+          sessionStorage.removeItem("wam_admin");
+          $("dash").hidden = true; $("login").hidden = false; $("signout").hidden = true;
+          $("loginError").textContent = e.message;
+          return;
+        }
+        $("login").hidden = true; $("dash").hidden = false; $("signout").hidden = false;
+
+        var t = {};
+        d.totals.forEach(function (r) { t[r.type] = r; });
+        var g = function (k, f) { return (t[k] && t[k][f]) || 0; };
+        var visitors = g("pageview", "visitors"), leads = g("lead", "n"), starts = g("checkout_start", "n"), buys = g("purchase", "n"), rev = g("purchase", "value");
+        var cards = [
+          [visitors, "Visitors"], [leads, "Sign-ups"], [pct(leads, visitors), "Visitor to sign-up"],
+          [starts, "Checkouts started"], [buys, "Orders"], [pct(buys, starts), "Checkout to order"],
+          [usd(rev), "Revenue"], [buys ? usd(rev / buys) : "n/a", "Average order"], [visitors ? usd(rev / visitors) : "n/a", "Revenue per visitor"],
+          [d.subscribers.total || 0, "Subscribers (all time)"], [d.subscribers.unsubscribed || 0, "Unsubscribed"], [d.subscribers.buyers || 0, "Subscribers who bought"],
+        ];
+        $("funnel").innerHTML = cards.map(function (c) { return '<div class="stat"><b>' + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span></div>"; }).join("");
+
+        var sw = [["Drip emails", d.config.drip, "set POSTAL_ADDRESS"], ["Social posting", d.config.posting, "set META_PAGE_TOKEN"], ["Meta pixel", d.config.pixel, "set META_PIXEL_ID"], ["Conversions API", d.config.capi, "set META_CAPI_TOKEN"]];
+        $("switches").innerHTML = sw.map(function (s) { return '<span class="pill ' + (s[1] ? "on" : "off") + '">' + esc(s[0]) + ": " + (s[1] ? "on" : "off, " + esc(s[2])) + "</span>"; }).join(" ");
+
+        var bySource = {};
+        d.sources.forEach(function (r) { (bySource[r.source] = bySource[r.source] || {})[r.type] = r; });
+        table("sources", ["Source", "Page views", "Sign-ups", "Checkouts", "Orders", "Revenue"], Object.keys(bySource).map(function (s) {
+          var x = bySource[s], n = function (k) { return (x[k] && x[k].n) || 0; };
+          return [s, n("pageview"), n("lead"), n("checkout_start"), n("purchase"), usd(x.purchase && x.purchase.value)];
+        }));
+        table("pages", ["Page", "Views", "Visitors"], d.pages.map(function (r) { return [r.path, r.views, r.visitors]; }));
+
+        var byDay = {};
+        d.daily.forEach(function (r) { (byDay[r.day] = byDay[r.day] || {})[r.type] = r; });
+        table("daily", ["Day (Central)", "Page views", "Sign-ups", "Checkouts", "Orders", "Revenue"], Object.keys(byDay).sort().reverse().map(function (day) {
+          var x = byDay[day], n = function (k) { return (x[k] && x[k].n) || 0; };
+          return [day, n("pageview"), n("lead"), n("checkout_start"), n("purchase"), usd(x.purchase && x.purchase.value)];
+        }));
+        var when = function (ts) { return ts ? new Date(ts * 1000).toLocaleString("en-US", { timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short" }) : ""; };
+        table("orders", ["When (Central)", "Guides", "Offer", "Amount"], d.purchases.map(function (r) { return [when(r.created_at), r.products, r.offer, usd(r.amount)]; }));
+        table("email", ["Kind", "Sent", "Failed"], d.email.map(function (r) { return [r.kind, r.sent, r.failed]; }));
+        table("posts", ["Scheduled (Central)", "Platform", "Status", "Caption", "Error"], posts.map(function (r) { return [when(r.scheduled_at), r.platform, r.status, (r.caption || "").slice(0, 70), r.error || ""]; }));
+      }
+
+      $("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        sessionStorage.setItem("wam_admin", $("token").value.trim());
+        $("token").value = ""; $("loginError").textContent = "";
+        load();
+      });
+      $("signout").addEventListener("click", function () { sessionStorage.removeItem("wam_admin"); location.reload(); });
+      $("days").addEventListener("change", function () { if (sessionStorage.getItem("wam_admin")) load(); });
+      if (sessionStorage.getItem("wam_admin")) load();
+    })();
+  </script>
+</body>
+</html>
