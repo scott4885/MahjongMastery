@@ -77,6 +77,10 @@ export class Store extends DurableObject {
     this.ctx.storage.sql.exec("INSERT INTO rate (k, ts) VALUES (?, ?)", k, t);
     return true;
   }
+  // give back the most recent hit on key k (used when the action it paid for did not happen)
+  release(k) {
+    this.ctx.storage.sql.exec("DELETE FROM rate WHERE rowid = (SELECT rowid FROM rate WHERE k = ? ORDER BY ts DESC LIMIT 1)", k);
+  }
 }
 
 const db = (env) => env.STORE.get(env.STORE.idFromName("main"));
@@ -203,7 +207,7 @@ async function createCheckoutSession(request, env) {
     "payment_method_types[0]": "card",
     "line_items[0][quantity]": "1",
     success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/#courses`,
+    cancel_url: `${origin}/#guides`,
     "metadata[offer]": String(offerId || ""),
   };
   if (body.vid) params.client_reference_id = short(String(body.vid).replace(/[^a-zA-Z0-9_-]/g, ""), 60);
@@ -431,12 +435,16 @@ async function subscribe(request, env) {
   }
   // Re-send the guide on a repeat signup, but not more than once every 10 minutes
   // and never more than twice a day per address (the reply stays the same, so the cap is not visible).
+  // The cap slot is taken before sending, so parallel requests cannot pass it, and given back if the send fails.
   if ((!existing.length || t - (existing[0].last_sent_at || 0) > 600) && (await store.allow(`sub-email:${email}`, 2, DAY))) {
+    let sent = false;
     try {
       const guide = FREE_GUIDES[Object.hasOwn(FREE_GUIDES, body.magnet) ? body.magnet : DEFAULT_MAGNET];
       await sendEmail(env, freeGuideEmail(email, { siteUrl: siteUrl(env), guide, freeGuideUrl: await signedUrl(env, guide.file) }), "free-guide");
+      sent = true;
       await store.q("UPDATE subscribers SET last_sent_at = ? WHERE email = ?", [t, email]);
     } catch (err) {
+      if (!sent) await store.release(`sub-email:${email}`).catch(() => {});
       console.error("[Subscribe] Resend error:", err.message);
       return json({ error: "We could not send the guide. Please try again." }, 500);
     }
@@ -758,18 +766,24 @@ async function route(request, env) {
   if (p.startsWith("/dl/")) return download(request, env, url);
   // Paid files only leave through signed /dl/ links. Normalise before matching so encoded,
   // doubled-slash, upper-case or ../ variants cannot reach /_protected through ASSETS.
-  let norm;
+  // Decode until the path stops changing, so double-encoded forms such as %255F are caught too.
+  let norm = p;
   try {
-    norm = decodeURIComponent(p).replace(/\/{2,}/g, "/").toLowerCase();
+    let passes = 0;
+    for (let next = decodeURIComponent(norm); next !== norm; next = decodeURIComponent(norm)) {
+      if (++passes > 3) return new Response("Bad request", { status: 400 });
+      norm = next;
+    }
   } catch {
     return new Response("Bad request", { status: 400 });
   }
+  norm = norm.replace(/\/{2,}/g, "/").toLowerCase();
   if (norm.includes("_protected")) return new Response("Not found", { status: 404 });
 
   // Old public URLs. Guides are no longer served from open links.
   if (p === "/free-tile-guide" || /^\/courses\/(dl\/)?(free|tile)[-_]/.test(p)) return Response.redirect(`${url.origin}/free-guide`, 301);
   if (p.startsWith("/courses/dl/")) return Response.redirect(`${url.origin}/downloads`, 302);
-  if (p.startsWith("/courses/")) return Response.redirect(`${url.origin}/#courses`, 302);
+  if (p.startsWith("/courses/")) return Response.redirect(`${url.origin}/#guides`, 302);
 
   const res = await env.ASSETS.fetch(request);
   if (!(res.headers.get("content-type") || "").includes("text/html")) return res;

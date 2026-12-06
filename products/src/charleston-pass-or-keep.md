@@ -1,6 +1,6 @@
 ---
 title: "Charleston: Pass or Keep?"
-subtitle: A one-page decision guide
+subtitle: A two-page decision guide
 kind: worksheet
 ---
 

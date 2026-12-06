@@ -172,17 +172,17 @@ East has **14**. Everyone else has **13**.
 
 8.7 **Letters:** F is Flower. D is Dragon. N, E, W, S are winds. 0 is Soap.
 
-8.8 **Colours.** Lines are printed in up to three colours. The number of colours tells you how many suits the hand uses. One colour means one suit. Three colours mean all three. A colour never names a particular suit. You choose.
+8.8 **Colors.** Lines are printed in up to three colors. The number of colors tells you how many suits the hand uses. One color means one suit. Three colors mean all three. A color never names a particular suit. You choose.
 
-8.9 Flowers, winds and zeros have no suit, whatever colour they are printed in.
+8.9 Flowers, winds and zeros have no suit, whatever color they are printed in.
 
-8.10 A D in the same colour as the numbers is the **matching dragon** (1.5). An "opposite" dragon belongs to a different suit.
+8.10 A D in the same color as the numbers is the **matching dragon** (1.5). An "opposite" dragon belongs to a different suit.
 
-8.11 **The note in parentheses** states the conditions, such as "any one suit" or "any three consecutive numbers". If the colours and the note seem to differ, the note rules.
+8.11 **The note in parentheses** states the conditions, such as "any one suit" or "any three consecutive numbers". If the colors and the note seem to differ, the note rules.
 
 8.12 **X** means the hand may be exposed, so you may call discards. **C** means concealed (5.7).
 
-8.13 **The value** is in cents. The lowest is 25. The back of the card summarises the League's rules.
+8.13 **The value** is in cents. The lowest is 25. The back of the card summarizes the League's rules.
 
 ## 9. Winning (S, Y, M, W)
 
@@ -301,9 +301,9 @@ Numbers are audit error numbers. "2h" is audit section 2h.
 | Advice to discard the tile she needs (39) | Check each answer against its setup. |
 | "Turn 22, last 4 tiles", "thirty turns ago" (41, 2h) | 99 tiles remain after the deal. About 25 draws each. |
 | Any win-rate figure or benchmark (22, 31, 42) | No statistics. |
-| Hands not 14 tiles, "card hands available", five of one tile (20, 26, 51, 64) | Invented, labelled, exactly 14 tiles, at most four of a tile. |
+| Hands not 14 tiles, "card hands available", five of one tile (20, 26, 51, 64) | Invented, labeled, exactly 14 tiles, at most four of a tile. |
 | "Parentheses = optional", "same line = same suit" (50) | See 8.8 and 8.11. |
-| "C Crack, B Bam, D Dot, J Joker" on the card (54) | Suits are shown by colour. D is Dragon. C is Concealed. |
+| "C Crack, B Bam, D Dot, J Joker" on the card (54) | Suits are shown by color. D is Dragon. C is Concealed. |
 | Card "about $12", "$9 digital" (49, 55) | $14 or $15. No digital card. |
 | Flowers "numbered 1-8 as required" (46, 2h) | Numbering has no effect. |
 | 144 is "fourteen fewer" than American (2h) | 152 minus 144 is 8. |

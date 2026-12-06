@@ -46,7 +46,7 @@ for (const [path, needles] of [
     const html = await res.text();
     for (const n of needles) expect(html.toLowerCase().includes(n.toLowerCase()), `missing "${n}"`);
     expect(!/data-price="[^"]*">\s*</.test(html), "an unfilled price slot");
-    expect(!/data-(chapters|chapter-count|pages)="[^"]*">\s*</.test(html), "an unfilled chapter list or count");
+    expect(!/data-(chapters|chapter-count|pages)="[^"]*">\s*<\//.test(html), "an unfilled chapter list or count");
     expect(!/lorem ipsum|undefined|NaN/.test(html.replace(/<script[\s\S]*?<\/script>/g, "")), "placeholder text on page");
   });
 }
@@ -77,7 +77,7 @@ for (const file of ALL_FILES) {
       expect(res.status !== 200, `${p} is public (200)`);
     }
     // Encoded, doubled-slash, upper-case and ../ variants, following any redirect to its end.
-    for (const p of [`/%5Fprotected/${file}`, `/%5fprotected/${file}`, `//_protected/${file}`, `/_PROTECTED/${file}`, `/social/..%2f_protected/${file}`, `/_protected%2F${file}`]) {
+    for (const p of [`/%5Fprotected/${file}`, `/%5fprotected/${file}`, `/%255Fprotected/${file}`, `//_protected/${file}`, `/_PROTECTED/${file}`, `/social/..%2f_protected/${file}`, `/_protected%2F${file}`]) {
       const res = await fetch(base + p, { redirect: "follow" });
       expect(res.status !== 200, `${p} is public (200)`);
     }
@@ -101,7 +101,7 @@ for (const file of ALL_FILES) {
 for (const [from, to] of [
   ["/free-tile-guide", "/free-guide"],
   ["/courses/dl/anything", "/downloads"],
-  ["/courses/mahjong-101.html", "/#courses"],
+  ["/courses/mahjong-101.html", "/#guides"],
 ]) {
   await check(`redirect ${from}`, async () => {
     const res = await get(from);

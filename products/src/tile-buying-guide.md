@@ -78,7 +78,7 @@ The best-known Japanese game is called riichi. It is played with 136 tiles and n
 
 A Japanese set will not work for American Mahjong.
 
-> **Common mistake:** Buying a box labelled only "Mahjong set". If the listing does not say American and does not mention jokers, assume it is a Chinese or Japanese set until the seller shows otherwise.
+> **Common mistake:** Buying a box labeled only "Mahjong set". If the listing does not say American and does not mention jokers, assume it is a Chinese or Japanese set until the seller shows otherwise.
 
 ### Boxes that say 160 or 166 tiles
 
@@ -104,7 +104,7 @@ Nearly every new American set has tiles made of hard plastic. Here are the words
 
 Most new sets are described as acrylic or melamine. Both are hard plastics.
 
-Acrylic can be made clear or tinted. That is why you see tiles with a see-through layer or a coloured back. Many of the newer American sets are acrylic.
+Acrylic can be made clear or tinted. That is why you see tiles with a see-through layer or a colored back. Many of the newer American sets are acrylic.
 
 Melamine is solid and opaque. It is a common material for traditional mahjong tiles, and sellers often describe it as dense.
 
@@ -135,7 +135,7 @@ A material name cannot tell you if a set is well made. These four checks can.
 
 ### Older materials
 
-Second-hand sets bring older words. Bakelite and Catalin are early plastics that were used for American tiles in the last century. Collectors say Catalin tiles started out pale and yellowed with age, which gives many old sets their warm butterscotch colour. Sellers often say "Bakelite" for both.
+Second-hand sets bring older words. Bakelite and Catalin are early plastics that were used for American tiles in the last century. Collectors say Catalin tiles started out pale and yellowed with age, which gives many old sets their warm butterscotch color. Sellers often say "Bakelite" for both.
 
 You may also see bone and bamboo tiles, with a pale face fixed to a bamboo back. Many of these sets were made for the Chinese game and have no jokers, so count them with extra care. Chapter 7 covers the risks of older sets.
 
@@ -145,7 +145,7 @@ Tile size affects three things: how easily you read the tiles, how they feel in 
 
 ### The standard American size
 
-The common American tile is about 1 and 3/16 inches tall, 7/8 of an inch wide and 1/2 an inch thick. In metric that is roughly 30 by 22 by 13 millimetres. Sellers often call this the standard American size.
+The common American tile is about 1 and 3/16 inches tall, 7/8 of an inch wide and 1/2 an inch thick. In metric that is roughly 30 by 22 by 13 millimeters. Sellers often call this the standard American size.
 
 Makers do not all measure alike. Treat any listed size as approximate.
 
@@ -174,7 +174,7 @@ So if you want large tiles, buy them as a complete set with racks made to match.
 
 Think about your hands as well as your eyes. If you can, play one game with a friend's set before you choose.
 
-## Chapter 4: Numbers, colours and clarity
+## Chapter 4: Numbers, colors and clarity
 
 A set can be the right type and the right size and still be hard to read. This chapter is about what is on the face of the tiles.
 
@@ -196,17 +196,17 @@ These are tiles a new player can mix up on a busy design. If you can name each o
 
 [[1B]] [[F]] [[SOAP]] [[J]] | [[6D]] [[8D]] [[9D]]
 
-### Colour
+### Color
 
-Many sets print each suit in its own colours. That helps, as long as the colours are strong. Soft pastel sets can look beautiful in a photo and pale under a kitchen light.
+Many sets print each suit in its own colors. That helps, as long as the colors are strong. Soft pastel sets can look beautiful in a photo and pale under a kitchen light.
 
-Do not rely on colour alone. If someone at your table has trouble telling red from green, choose a set where the shapes and numerals do the work.
+Do not rely on color alone. If someone at your table has trouble telling red from green, choose a set where the shapes and numerals do the work.
 
 > **Rule:** Each dragon belongs with one suit. Red goes with Craks, Green goes with Bams, and Soap goes with Dots.
 
-That rule is the same on every set, whatever colours the maker has used.
+That rule is the same on every set, whatever colors the maker has used.
 
-Here is one worry you can drop. The NMJL card prints its hands in colours, but those colours only show how many suits a hand uses. They never name a particular suit. Your tiles do not need to match the colours on the card.
+Here is one worry you can drop. The NMJL card prints its hands in colors, but those colors only show how many suits a hand uses. They never name a particular suit. Your tiles do not need to match the colors on the card.
 
 ### Themed designs
 
@@ -315,7 +315,7 @@ So when you count an old set, count jokers and flowers together. You need 8 of e
 
 One or two missing tiles need not ruin a set. If the set came with spares, a spare can stand in for the lost tile. Mark its face clearly so everyone knows which tile it stands for.
 
-If there are no spares, you will need a matching tile from another set. That is harder than it sounds. Old plastics change colour with age, so a tile from a different set rarely matches on the back. A tile that looks different from behind tells the whole table what you are holding.
+If there are no spares, you will need a matching tile from another set. That is harder than it sounds. Old plastics change color with age, so a tile from a different set rarely matches on the back. A tile that looks different from behind tells the whole table what you are holding.
 
 A set that is short by more than two or three tiles, with no spares, is one to walk away from.
 
@@ -362,6 +362,8 @@ Also in the box:
 
 ## Chapter 8: Budget guide
 
+<!-- snug -->
+
 Prices for mahjong sets change often, and they vary a great deal from seller to seller. The ranges below are rough guides from listings we looked at in late 2026. Check current prices before you decide.
 
 ### Three rough tiers
@@ -391,6 +393,8 @@ More money mostly buys looks and finish. It does not buy a better game. A plain 
 > **Tip:** Decide your top price before you start looking, and write it down. A cheap used set with missing jokers is not cheap, and a pretty set over your limit is not a bargain.
 
 ## Chapter 9: A sensible starter setup
+
+<!-- snug -->
 
 If you want one clear answer, here it is.
 

@@ -55,7 +55,7 @@ export function freeGuideEmail(to, ctx) {
         p("Thanks for asking for the guide. Here it is.") +
         button(ctx.freeGuideUrl, "Download your free guide") +
         p(esc(ctx.guide.blurb)) +
-        p(`When you want help with the game itself, the guides are at <a href="${ctx.siteUrl}/#courses" style="color:${BRAND};">winningatmahjong.shop</a>.`),
+        p(`When you want help with the game itself, the guides are at <a href="${ctx.siteUrl}/#guides" style="color:${BRAND};">winningatmahjong.shop</a>.`),
       footer: deliveryFooter("You asked for this guide at winningatmahjong.shop."),
     }),
   };
@@ -108,8 +108,8 @@ export const DRIP = [
         h("The order") +
         box(
           "<strong>First Charleston (always played):</strong> pass 3 tiles right, then 3 across, then 3 left.<br>" +
-            "<strong>Second Charleston (only if all four players agree):</strong> pass 3 left, then 3 across, then 3 right.<br>" +
-            "<strong>Courtesy pass (optional):</strong> you and the player across agree to swap 0 to 3 tiles."
+            "<strong>Second Charleston (played unless any one player stops it):</strong> pass 3 left, then 3 across, then 3 right.<br>" +
+            "<strong>Courtesy pass (optional):</strong> you and the player across each say a number from 0 to 3, and you swap the lower number of tiles, face down."
         ) +
         h("Three things to remember") +
         p("<strong>1. Jokers are never passed.</strong> It is against the rules, and you would not want to anyway.") +
@@ -133,8 +133,8 @@ export const DRIP = [
             "<strong>2. Find your pairs and matching numbers.</strong> Pairs are the hardest thing to make later, because you cannot use a joker in a pair.<br>" +
             "<strong>3. Match the card to your tiles.</strong> Find the one or two hands on this year's card that already use the most of what you hold."
         ) +
-        p("Then commit. Keep one backup hand through the Charleston, and settle on a single hand within your first few turns. Switching late is how good tiles end up in the discard pile.") +
-        p("Winning Quick turns this into a one-page routine you can run at the table, plus a printable cheat sheet.") +
+        p("Then keep a backup hand that shares tiles with your first choice. Settle on one when a call fits only one of them, or when about half the wall is gone.") +
+        p("Winning Quick turns this into a short routine you can run at the table, the FAST framework, plus a two-page cheat sheet to print.") +
         button(`${ctx.siteUrl}/?utm_source=email&utm_campaign=drip2#winning-quick`, "Look at Winning Quick"),
     }),
   },
@@ -172,7 +172,7 @@ export const DRIP = [
         ) +
         p("If you want all four, the bundle costs less than buying them one at a time.") +
         p("Every guide has a 30-day refund. If it does not help, reply to your receipt and you get your money back.") +
-        button(`${ctx.siteUrl}/?utm_source=email&utm_campaign=drip4#courses`, "Compare the guides") +
+        button(`${ctx.siteUrl}/?utm_source=email&utm_campaign=drip4#guides`, "Compare the guides") +
         p("This is the last email in this series. Thanks for reading."),
     }),
   },

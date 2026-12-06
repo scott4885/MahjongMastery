@@ -14,13 +14,13 @@ kind: worksheet
 |---|---|
 | 1 to 9 | A Bam, Crak or Dot tile. 11 is a pair. 111 is a pung (three alike), 1111 a kong (four), 11111 a quint (five). |
 | F | Flower. |
-| D | Dragon. In the same colour as the numbers, it is the matching dragon: Red with Craks, Green with Bams, Soap (the White dragon) with Dots. In another colour, it comes from a different suit. |
+| D | Dragon. In the same color as the numbers, it is the matching dragon: Red with Craks, Green with Bams, Soap (the White dragon) with Dots. In another color, it comes from a different suit. |
 | N,E,W,S | The winds: North, East, West, South. |
 | 0 | Zero. Use a Soap. A zero has no suit. |
 | X | Exposed. You may call, or take, a discard (the tile another player has just thrown out) to finish a pung, kong or quint. |
 | C | Concealed. No calling, except the last tile you need for Mahjong. |
 
-**Colours.** Lines are printed in up to three colours: blue, red and green. Count the colours on the numbers and dragons. One colour means one suit: Bams, Craks or Dots. Two colours mean two suits. Three mean all three. A colour never names a suit, so green does not mean Bams. You choose. Flowers, winds and zeros have no suit, whatever colour they are printed in.
+**Colors.** Lines are printed in up to three colors: blue, red and green. Count the colors on the numbers and dragons. One color means one suit: Bams, Craks or Dots. Two colors mean two suits. Three mean all three. A color never names a suit, so green does not mean Bams. You choose. Flowers, winds and zeros have no suit, whatever color they are printed in.
 
 **Jokers** are never printed on the card. A joker may stand in for any tile in a group of three or more identical tiles. It may never be a single tile or part of a pair.
 
@@ -28,27 +28,27 @@ kind: worksheet
 
 ## Decode a line
 
-Start with the note in parentheses. It gives the conditions, such as "any one suit". If the note and the colours seem to disagree, follow the note.
+Start with the note in parentheses. It gives the conditions, such as "any one suit". If the note and the colors seem to disagree, follow the note.
 
-**Example 1** (teaching example, not on any card): **FF 1111 444 88 DDD** (Any one suit. Matching dragon.) **X 25.** The numbers and the dragons are all one colour.
+**Example 1** (teaching example, not on any card): **FF 1111 444 88 DDD** (Any one suit. Matching dragon.) **X 25.** The numbers and the dragons are all one color.
 
-1. One colour means one suit. We chose Craks for the row below, so the matching dragon is Red.
+1. One color means one suit. We chose Craks for the row below, so the matching dragon is Red.
 2. The groups: a pair of Flowers, a kong, a pung, a pair, then a pung of dragons.
 3. X: you may call for the kong and the pungs. Jokers fit there too, never in the pairs.
 
 [[F]] [[F]] | [[1C]] [[1C]] [[1C]] [[1C]] | [[4C]] [[4C]] [[4C]] | [[8C]] [[8C]] | [[RD]] [[RD]] [[RD]]
 
-**Example 2** (teaching example, not on any card): **NNN 33 7777 88 WWW** (Any three suits.) **C 35.** The 3s, 7s and 8s are each a different colour.
+**Example 2** (teaching example, not on any card): **NNN 33 7777 88 WWW** (Any three suits.) **C 35.** The 3s, 7s and 8s are each a different color.
 
-1. Three colours mean three suits. We chose 3 Crak, 7 Dot and 8 Bam. Winds have no suit.
+1. Three colors mean three suits. We chose 3 Crak, 7 Dot and 8 Bam. Winds have no suit.
 2. C: no calling, except the last tile you need for Mahjong.
 3. Jokers fit in the two pungs and the kong, never in the pairs.
 
 [[N]] [[N]] [[N]] | [[3C]] [[3C]] | [[7D]] [[7D]] [[7D]] [[7D]] | [[8B]] [[8B]] | [[W]] [[W]] [[W]]
 
-**Example 3** (teaching example, not on any card): **FFF 7007 444 9999** (Any two suits.) **X 30.** The 7s are one colour. The 4s and 9s are a second colour.
+**Example 3** (teaching example, not on any card): **FFF 7007 444 9999** (Any two suits.) **X 30.** The 7s are one color. The 4s and 9s are a second color.
 
-1. Two colours mean two suits. We chose Craks for the 7s and Bams for the 4s and 9s.
+1. Two colors mean two suits. We chose Craks for the 7s and Bams for the 4s and 9s.
 2. 7007 is four single tiles: 7, Soap, Soap, 7. We made this group up to show the zero. On a card, a year such as 2026 reads the same way.
 3. Single tiles take no jokers. You cannot call one unless it gives you Mahjong.
 4. X: you may call for FFF, 444 and 9999. Jokers fit in those three groups.
@@ -61,19 +61,19 @@ Start with the note in parentheses. It gives the conditions, such as "any one su
 
 Decode these three lines. All three are teaching examples, not on any card. Write your answers, then check the key at the bottom.
 
-**Line A.** **FFFF 111 888 DDDD** (Any two suits.) **X 30.** The numbers are one colour. The dragons are a second colour.
+**Line A.** **FFFF 111 888 DDDD** (Any two suits.) **X 30.** The numbers are one color. The dragons are a second color.
 
 Suits: ____ Calls allowed? ____
 
 Jokers may go in: ____ Value: ____
 
-**Line B.** **EE 11 66 FF 11 66 WW** (Any two suits.) **C 50.** The first 11 66 is one colour. The second 11 66 is another.
+**Line B.** **EE 11 66 FF 11 66 WW** (Any two suits.) **C 50.** The first 11 66 is one color. The second 11 66 is another.
 
 Suits: ____ Calls allowed? ____
 
 Jokers may go in: ____ Value: ____
 
-**Line C.** **FF 2222 55555 999** (Any three suits.) **X 40.** One colour per number.
+**Line C.** **FF 2222 55555 999** (Any three suits.) **X 40.** One color per number.
 
 Suits: ____ Calls allowed? ____
 

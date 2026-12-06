@@ -84,6 +84,7 @@ function parse(file) {
   return { meta, body: raw.slice(fm[0].length) };
 }
 
+const RACK_WIDTH = 480; // pt available inside the page margins (Letter 8.5in minus 2 x 0.85in = 489.6pt), with a little slack
 const LABELS = { "rule": "rule", "tip": "tip", "common mistake": "mistake", "try it": "try", "house rules vary": "house" };
 
 function render(body) {
@@ -94,7 +95,11 @@ function render(body) {
       const html = groups
         .map((g) => `<span class="grp">${[...g.matchAll(/\[\[([^\]]+)\]\]/g)].map((x) => tileHtml(x[1])).join("")}</span>`)
         .join("");
-      return `\n<div class="rack">${html}</div>\n`;
+      // Shrink the tiles of a wide rack so it stays on one line of the printed page.
+      const n = (line.match(/\[\[/g) || []).length, g = groups.length;
+      const fixed = 2.5 * (n - g) + 9 * (g - 1) + 22;
+      const tw = Math.min(28, (RACK_WIDTH - fixed) / n - 1);
+      return `\n<div class="rack"${tw < 28 ? ` style="--tw:${tw.toFixed(1)}pt"` : ""}>${html}</div>\n`;
     })
     .replace(/\[\[([^\]]+)\]\]/g, (_, c) => tileHtml(c))
     .replace(/<!--\s*pagebreak\s*-->/g, '\n<div class="pagebreak"></div>\n')
@@ -105,6 +110,11 @@ function render(body) {
     const cls = LABELS[label.trim().toLowerCase()];
     return cls ? `<blockquote class="callout ${cls}"><p><strong>${label}:</strong>` : m;
   });
+  // <!-- snug --> anywhere in a chapter tightens that chapter's spacing, to pull a few stray lines back off a near-empty last page.
+  html = html
+    .split(/(?=<h2[ >])/)
+    .map((ch) => (/<!--\s*snug\s*-->/.test(ch) ? `<section class="snug">${ch.replace(/<!--\s*snug\s*-->\n?/g, "")}</section>` : ch))
+    .join("");
   return html;
 }
 
@@ -117,15 +127,24 @@ h1, h2, h3, th, .t, .cover .kicker, .toc, .callout strong:first-child { font-fam
 h2 { color: var(--green); font-size: 21pt; line-height: 1.2; margin: 0 0 14pt; padding-bottom: 6pt; border-bottom: 2pt solid var(--green); break-before: page; break-after: avoid; }
 h3 { color: var(--green2); font-size: 14.5pt; margin: 18pt 0 6pt; break-after: avoid; }
 p { margin: 0 0 9pt; orphans: 3; widows: 3; }
+a { color: inherit; text-decoration: none; }
+.snug { line-height: 1.45; }
+.snug p { margin-bottom: 6pt; }
+.snug li { margin-bottom: 2pt; }
+.snug h3 { margin-top: 12pt; }
+.snug th, .snug td { padding: 3.5pt 6pt; }
+.snug .rack { margin: 5pt 0 8pt; padding: 6pt 8pt; }
+.snug blockquote { margin: 7pt 0; padding: 6pt 11pt; }
 ul, ol { margin: 0 0 10pt 20pt; padding: 0; }
 li { margin: 0 0 4pt; }
 table { border-collapse: collapse; width: 100%; margin: 6pt 0 12pt; font-size: 11.5pt; break-inside: avoid; }
 th, td { border: 1pt solid var(--line); padding: 5pt 7pt; text-align: left; vertical-align: top; }
 th { background: var(--tint); color: var(--green); }
 .rack { display: flex; flex-wrap: wrap; gap: 9pt; margin: 8pt 0 12pt; padding: 8pt 9pt; background: var(--tint); border: 1pt solid var(--line); border-radius: 6pt; break-inside: avoid; }
+p:has(+ .rack) { break-after: avoid; }
 .grp { display: inline-flex; gap: 2.5pt; }
 .t { display: inline-block; width: 21pt; height: 28pt; vertical-align: middle; margin: 0 0.5pt; }
-.rack .t { width: 28pt; height: 37.3pt; }
+.rack .t { width: var(--tw, 28pt); height: calc(var(--tw, 28pt) * 4 / 3); }
 blockquote { margin: 10pt 0; padding: 8pt 12pt; border-left: 4pt solid var(--line); background: #faf8f3; break-inside: avoid; }
 blockquote p:last-child { margin-bottom: 0; }
 .callout.rule { border-color: var(--green); background: #e9f2ec; }
@@ -147,12 +166,14 @@ li:has(> .box) { list-style: none; margin-left: -14pt; }
 .toc { break-after: page; }
 .toc h2 { break-before: auto; }
 .toc ol { list-style: none; margin: 0; }
-.toc li { padding: 4pt 0; border-bottom: 0.6pt dotted var(--line); font-size: 12pt; }
+.toc li { margin: 0; padding: 3pt 0; border-bottom: 0.6pt dotted var(--line); font-size: 12pt; }
 .sheet-head { border-bottom: 2pt solid var(--green); margin-bottom: 10pt; padding-bottom: 5pt; }
 .sheet-head h1 { font-size: 22pt; color: var(--green); margin: 0; }
 .sheet-head p { margin: 2pt 0 0; color: var(--muted); font-style: italic; }
-.worksheet { font-size: 11.5pt; line-height: 1.45; }
-.worksheet h2 { break-before: auto; font-size: 15pt; border-bottom-width: 1pt; margin-top: 12pt; }
+.worksheet { font-size: 11pt; line-height: 1.4; }
+.worksheet h2 { break-before: auto; font-size: 15pt; border-bottom-width: 1pt; margin: 12pt 0 8pt; }
+.worksheet table { font-size: 11pt; margin: 4pt 0 8pt; }
+.worksheet th, .worksheet td { padding: 3.5pt 6pt; }
 .worksheet h2:first-of-type { margin-top: 0; }
 .legal { margin-top: 18pt; font-size: 8.5pt; color: var(--muted); font-family: "Segoe UI", Helvetica, Arial, sans-serif; border-top: 0.6pt solid var(--line); padding-top: 6pt; }
 @page { size: Letter; margin: 0.8in 0.85in 0.9in; @bottom-center { content: counter(page); font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9pt; color: #777; } @bottom-left { content: "Mahjong Mastery"; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 8pt; color: #999; } }
@@ -214,7 +235,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     writeFileSync(tmpHtml, html);
     toPdf(browser, tmpHtml, join(OUT, `${name}.pdf`));
     if (doc.meta.kind !== "worksheet") writeFileSync(join(OUT, `${name}.html`), html);
-    const words = doc.body.split(/\s+/).length;
+    const words = doc.body.replace(/<!--[\s\S]*?-->/g, "").split(/\s+/).length;
     const pages = (readFileSync(join(OUT, `${name}.pdf`), "latin1").match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
     const chapters = [...doc.body.matchAll(/^## (.+)$/gm)].map((m) => m[1].replace(/^Chapter \d+:\s*/, "").trim());
     contents[name] = { title: doc.meta.title, subtitle: doc.meta.subtitle || "", kind: doc.meta.kind || "guide", pages, words, chapters };

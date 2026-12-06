@@ -1,14 +1,91 @@
 {
   "charleston-pass-or-keep": {
     "title": "Charleston: Pass or Keep?",
-    "subtitle": "A one-page decision guide",
+    "subtitle": "A two-page decision guide",
     "kind": "worksheet",
     "pages": 2,
-    "words": 539,
+    "words": 551,
     "chapters": [
       "The order of the passes",
       "Pass or keep, step by step",
       "Try it: three racks"
+    ]
+  },
+  "mahjong-101": {
+    "title": "Mahjong 101",
+    "subtitle": "American Mahjong Made Simple",
+    "kind": "guide",
+    "pages": 60,
+    "words": 12106,
+    "chapters": [
+      "What American Mahjong Is, and Is Not",
+      "Your Equipment and Setup",
+      "Tile Categories",
+      "The Card: How to Read It",
+      "The Deal and Starting the Game",
+      "The Charleston, Step by Step",
+      "How to Play a Turn",
+      "Jokers 101",
+      "Calling Tiles",
+      "Exposures",
+      "Winning and the End of a Hand",
+      "Dallas / Blanks Rules for Beginners (A Variant)",
+      "Beginner Strategy",
+      "Beginner Hand Selection",
+      "Charleston Strategy",
+      "Joker Discipline",
+      "Defense for Beginners",
+      "When to Pivot and When to Commit",
+      "Your First Game Checklist",
+      "Common Beginner Mistakes and the Fix",
+      "Quick Reference Pages",
+      "Worksheet: My First 5 Games"
+    ]
+  },
+  "mahjong-201": {
+    "title": "Mahjong 201",
+    "subtitle": "The Consistency Playbook",
+    "kind": "guide",
+    "pages": 46,
+    "words": 11184,
+    "chapters": [
+      "Hand Selection",
+      "Shape: Tile Efficiency and Flexible Builds",
+      "Exposure Strategy",
+      "Joker Management",
+      "Charleston Strategy",
+      "Table Reading 101",
+      "Timing: Pivot or Commit",
+      "Defend: Stop Feeding the Table",
+      "Endgame Decisions",
+      "Dallas / Blanks Strategy Add-On (Variant)",
+      "Intermediate Rules of Thumb",
+      "Practice Pack: 10 Scenarios"
+    ]
+  },
+  "mahjong-301": {
+    "title": "Mahjong 301",
+    "subtitle": "Advanced Strategy Guide",
+    "kind": "guide",
+    "pages": 59,
+    "words": 13921,
+    "chapters": [
+      "Opponent Profiling",
+      "Reading the Table",
+      "Range-Based Thinking",
+      "Defense That Wins Games",
+      "Baiting and Information Plays",
+      "Block Strategy",
+      "Tempo Control",
+      "Playing From Behind",
+      "Endgame Play",
+      "Advanced Joker Play",
+      "Dallas and Blanks, an Advanced Add-On (Variant)",
+      "Advanced Rules of Thumb",
+      "The Drill Pack: 20 Scenarios",
+      "Putting It All Together",
+      "Continuous Improvement",
+      "Advanced Mistakes to Avoid"
     ]
   },
   "read-the-card-worksheet": {
@@ -16,7 +93,7 @@
     "subtitle": "A printable worksheet for any year's card",
     "kind": "worksheet",
     "pages": 3,
-    "words": 911,
+    "words": 947,
     "chapters": [
       "How the card is laid out",
       "Decode a line",
@@ -28,12 +105,12 @@
     "subtitle": "How to choose an American Mahjong set you will not regret",
     "kind": "guide",
     "pages": 23,
-    "words": 4797,
+    "words": 4794,
     "chapters": [
       "The three types of mahjong sets",
       "Tile materials",
       "Tile size and readability",
-      "Numbers, colours and clarity",
+      "Numbers, colors and clarity",
       "Racks and pushers",
       "Carrying case and storage",
       "What to look for when buying used",
@@ -46,23 +123,22 @@
     "title": "The Winning Cheat Sheet",
     "subtitle": "Table-side reference",
     "kind": "worksheet",
-    "pages": 4,
-    "words": 673,
+    "pages": 2,
+    "words": 574,
     "chapters": [
       "FAST: four questions",
-      "Is my hand still alive?",
       "The Charleston",
+      "Is my hand still alive?",
       "Calling a discard",
-      "Jokers",
-      "Paying"
+      "Jokers"
     ]
   },
   "winning-quick": {
     "title": "Winning Quick",
     "subtitle": "The FAST Framework",
     "kind": "guide",
-    "pages": 35,
-    "words": 6898,
+    "pages": 34,
+    "words": 6979,
     "chapters": [
       "The Winning Quick Mindset",
       "Pick Hands You Can Finish",

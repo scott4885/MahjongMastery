@@ -22,6 +22,7 @@ kind: guide            # guide | worksheet
 - `### ` is a section inside a chapter. Do not go deeper than `###`.
 - Normal Markdown: paragraphs, **bold**, *italic*, bullet lists, numbered lists, GFM tables.
 - `<!-- pagebreak -->` on its own line forces a new page (worksheets).
+- `<!-- snug -->` on its own line tightens the spacing of the chapter it sits in. Use it only when a chapter's last page holds just a few stray lines.
 
 ## Tiles
 
@@ -66,7 +67,7 @@ A blockquote whose first words are one of these bold labels becomes a colored bo
 
 ## Do not
 
-- Do not use images, raw HTML (other than the pagebreak comment), footnotes or links to other files.
+- Do not use images, raw HTML (other than the pagebreak and snug comments), footnotes or links to other files.
 - Do not reproduce, paraphrase or closely imitate any hand from any year's National Mah Jongg League card.
   Example hands must be invented for teaching and must be labelled as examples that are not on the card.
 - Do not state statistics, win rates, testimonials, credentials or guarantees.

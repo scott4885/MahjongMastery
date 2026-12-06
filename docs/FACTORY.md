@@ -50,11 +50,14 @@ Sends any drip email that is due. Publishes at most one queued post per platform
 between 8am and 8pm Central. Both do nothing until their switch is on: the drip needs
 `POSTAL_ADDRESS`, posting needs the `META_PAGE_TOKEN` secret.
 
-**Weekly content batch (scheduled task `mahjong-weekly-content`).**
+The two weekly jobs below are written out in full in `docs/scheduled/`. They run as scheduled tasks in the
+Claude desktop app once someone creates them there from those files.
+
+**Weekly content batch (`docs/scheduled/mahjong-weekly-content.md`).**
 Reads the funnel numbers and the queue depth. If fewer than 14 posts are waiting, writes the next
 batch into `social/posts.json` against `products/RULES.md`, renders the images, deploys, queues them.
 
-**Weekly funnel review (scheduled task `mahjong-weekly-review`).**
+**Weekly funnel review (`docs/scheduled/mahjong-weekly-review.md`).**
 Pulls 7 and 28 day numbers from `/api/admin/stats`, finds the weakest step, and writes
 `docs/reviews/<date>.md` with the numbers, one proposed change and how it will be judged.
 It changes copy or layout only when the sample is big enough to mean something, and it never
