@@ -67,6 +67,9 @@ changes prices, the guarantee, or anything in Stripe.
 is tracked in git, a page carries one of the removed claims, or the Worker does not parse. After
 shipping it runs `tools/smoke.mjs` against the live site: every page, every locked file, every
 signed download, the redirects, a real Stripe Checkout session per offer, and the webhook endpoint.
+Each run with `--checkout` uses 7 of the 20 checkout attempts the site allows one address per hour, so a
+third run inside an hour fails with a 429 on a checkout line. That is the limiter working, not a fault:
+wait for the hour to pass and run `node tools/smoke.mjs --checkout` again.
 
 ## Switches (all off until the value exists)
 
