@@ -124,14 +124,27 @@ await check("subscribe rejects a bad email", async () => {
   const res = await get("/api/subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "not-an-email" }) });
   expect(res.status === 400, `status ${res.status}`);
 });
-const postJson = (path, data) => get(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+const postJson = (path, data, headers = {}) => get(path, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(data) });
+// Same header as admin() in lib.mjs: checkout calls that carry it skip the public per-address limit.
+if (!devVars().ADMIN_TOKEN) throw new Error("ADMIN_TOKEN is missing from .dev.vars");
+const asAdmin = { authorization: `Bearer ${devVars().ADMIN_TOKEN}` };
 await check("checkout rejects an inherited offer key", async () => {
-  const res = await postJson("/api/create-checkout-session", { offer: "constructor" });
+  const res = await postJson("/api/create-checkout-session", { offer: "constructor" }, asAdmin);
   expect(res.status === 400, `status ${res.status}`);
 });
 await check("complete-set needs a real purchase", async () => {
-  const res = await postJson("/api/create-checkout-session", { offer: "complete-set", session_id: "cs_test_nonexistent" });
+  const res = await postJson("/api/create-checkout-session", { offer: "complete-set", session_id: "cs_test_nonexistent" }, asAdmin);
   expect(res.status !== 200, `status ${res.status}`);
+});
+await check("checkout limit still counts the public", async () => {
+  // Rows from the last hour only: allow() prunes rows older than a day, which could hide the new one.
+  const sql = "SELECT COUNT(*) AS n FROM rate WHERE k LIKE 'checkout:%' AND ts > CAST(strftime('%s','now') AS INTEGER) - 3600";
+  const before = (await admin(base, "query", { method: "POST", body: { sql } }))[0].n;
+  const res = await postJson("/api/create-checkout-session", { offer: "constructor" }, { authorization: "Bearer not-the-admin-token" });
+  expect(res.status === 400, `status ${res.status}`);
+  const after = (await admin(base, "query", { method: "POST", body: { sql } }))[0].n;
+  expect(after > before, `a call with a wrong admin token was not counted (${before} then ${after})`);
+  return `${before} then ${after}`;
 });
 await check("unsubscribe GET with a bad token", async () => {
   const res = await get("/unsubscribe?t=doesnotexist");
@@ -146,7 +159,7 @@ await check("admin stats", async () => {
 if (withCheckout) {
   for (const offer of Object.keys(OFFERS)) {
     await check(`checkout ${offer}`, async () => {
-      const res = await get("/api/create-checkout-session", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ offer }) });
+      const res = await postJson("/api/create-checkout-session", { offer }, asAdmin);
       const d = await res.json();
       expect(res.status === 200 && /^https:\/\/checkout\.stripe\.com\//.test(d.url || ""), `status ${res.status} ${JSON.stringify(d).slice(0, 160)}`);
     });

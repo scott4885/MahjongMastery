@@ -120,6 +120,9 @@ function safeEqual(a, b) {
   for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return r === 0;
 }
+// Authorization: Bearer ADMIN_TOKEN, compared in constant time.
+const isAdmin = (request, env) =>
+  !!env.ADMIN_TOKEN && safeEqual((request.headers.get("authorization") || "").replace(/^Bearer\s+/i, ""), env.ADMIN_TOKEN);
 
 // ---------- Signed downloads ----------
 
@@ -174,6 +177,8 @@ async function stripe(env, method, path, params) {
   if (!res.ok) throw new Error(data?.error?.message || `Stripe ${res.status}`);
   return data;
 }
+// A completed session the buyer owes nothing more on: paid, or $0 after a 100% promotion code.
+const settled = (s) => s.payment_status === "paid" || (s.payment_status === "no_payment_required" && s.status === "complete");
 
 // Stripe-Signature: t=...,v1=... ; HMAC-SHA256 over `${t}.${rawBody}`
 async function verifyStripeSignature(rawBody, header, secret, toleranceSec = 300) {
@@ -198,7 +203,8 @@ async function sessionProducts(env, sessionId) {
 }
 
 async function createCheckoutSession(request, env) {
-  if (!(await db(env).allow(`checkout:${clientIp(request)}`, 20, 3600))) return json({ error: "Too many requests. Please try again later." }, 429);
+  // The smoke test sends the admin token and is not counted; everyone else is.
+  if (!isAdmin(request, env) && !(await db(env).allow(`checkout:${clientIp(request)}`, 20, 3600))) return json({ error: "Too many requests. Please try again later." }, 429);
   const body = await request.json().catch(() => ({}));
   const offerId = body.offer || (Object.hasOwn(LEGACY_PRICE_TO_OFFER, body.priceId) ? LEGACY_PRICE_TO_OFFER[body.priceId] : undefined);
   const origin = new URL(request.url).origin;
@@ -221,7 +227,7 @@ async function createCheckoutSession(request, env) {
     } catch {
       return json({ error: "Unknown purchase" }, 400);
     }
-    if (prior.payment_status !== "paid") return json({ error: "Unknown purchase" }, 400);
+    if (!settled(prior)) return json({ error: "Unknown purchase" }, 400);
     const owned = expandProducts(await sessionProducts(env, prior.id));
     // The Stripe account is shared: the prior session must have bought at least one of our guides.
     if (!owned.length) return json({ error: "Unknown purchase" }, 400);
@@ -280,7 +286,7 @@ async function getPurchase(request, env) {
   if (!(await db(env).allow(`purchase:${clientIp(request)}`, 30, 3600))) return json({ error: "Too many requests. Please try again later." }, 429);
   try {
     const session = await stripe(env, "GET", `/checkout/sessions/${encodeURIComponent(sessionId)}`);
-    if (session.payment_status !== "paid") return json({ error: "Payment not completed" }, 402);
+    if (!settled(session)) return json({ error: "Payment not completed" }, 402);
     const keys = await sessionProducts(env, session.id);
     const items = await productItems(env, keys);
     const owned = expandProducts(keys);
@@ -346,7 +352,7 @@ async function webhook(request, env) {
   const event = JSON.parse(raw);
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const session = event.data.object;
-    if (session.payment_status === "paid") {
+    if (settled(session)) {
       try {
         await fulfil(env, session);
       } catch (err) {
@@ -378,7 +384,7 @@ async function resendDownloads(request, env) {
       try {
         const sessions = await stripe(env, "GET", `/checkout/sessions?limit=50&status=complete&customer_details[email]=${encodeURIComponent(e)}`);
         for (const s of sessions.data) {
-          if (s.payment_status !== "paid") continue;
+          if (!settled(s)) continue;
           (await sessionProducts(env, s.id)).forEach(add); // sessions with none of our products add nothing
         }
       } catch (err) {
@@ -615,9 +621,10 @@ async function runPosts(env, { force = false } = {}) {
 
 // ---------- Admin (Authorization: Bearer ADMIN_TOKEN) ----------
 
+const TEST_COUPON_NAME = "Mahjong Mastery test order";
+
 async function admin(request, env, url) {
-  const auth = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!env.ADMIN_TOKEN || !safeEqual(auth, env.ADMIN_TOKEN)) return json({ error: "Unauthorized" }, 401);
+  if (!isAdmin(request, env)) return json({ error: "Unauthorized" }, 401);
   const store = db(env);
   const p = url.pathname.slice("/api/admin/".length);
   const m = request.method;
@@ -703,6 +710,46 @@ async function admin(request, env, url) {
     } catch (err) {
       return json({ ok: false, error: err.message });
     }
+  }
+  if (p === "stripe/test-coupon" && m === "POST") {
+    // One-use 100% code for a $0 live test order. Limited to our products (the Stripe account is shared) and to one hour.
+    const expires = now() + 3600;
+    const params = { percent_off: "100", duration: "once", max_redemptions: "1", redeem_by: String(expires), name: TEST_COUPON_NAME };
+    Object.values(PRODUCTS).forEach((x, i) => (params[`applies_to[products][${i}]`] = x.stripeProduct));
+    let coupon;
+    try {
+      coupon = await stripe(env, "POST", "/coupons", params);
+    } catch (err) {
+      return json({ error: `coupon not created: ${err.message}` }, 502);
+    }
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    const code = "MMTEST" + [...crypto.getRandomValues(new Uint8Array(14))].map((b) => alphabet[b % alphabet.length]).join("");
+    const common = { code, max_redemptions: "1", expires_at: String(expires) };
+    let promo;
+    try {
+      try {
+        promo = await stripe(env, "POST", "/promotion_codes", { ...common, coupon: coupon.id });
+      } catch {
+        // Newer Stripe API versions name the coupon through promotion[...].
+        promo = await stripe(env, "POST", "/promotion_codes", { ...common, "promotion[type]": "coupon", "promotion[coupon]": coupon.id });
+      }
+    } catch (err) {
+      await stripe(env, "DELETE", `/coupons/${encodeURIComponent(coupon.id)}`).catch(() => {});
+      return json({ error: `promotion code not created: ${err.message}` }, 502);
+    }
+    return json({ coupon: coupon.id, promotion_code: promo.id, code: promo.code, expires_at: expires });
+  }
+  if (p === "stripe/test-coupon/delete" && m === "POST") {
+    const { coupon } = await request.json().catch(() => ({}));
+    let c;
+    try {
+      c = await stripe(env, "GET", `/coupons/${encodeURIComponent(coupon || "")}`);
+    } catch {
+      return json({ error: "unknown coupon" }, 400);
+    }
+    if (c.name !== TEST_COUPON_NAME || c.percent_off !== 100) return json({ error: "only a Mahjong Mastery test coupon can be deleted here" }, 400);
+    await stripe(env, "DELETE", `/coupons/${encodeURIComponent(c.id)}`);
+    return json({ deleted: true, coupon: c.id });
   }
   if (p === "test-email" && m === "POST") {
     const { to, kind } = await request.json().catch(() => ({}));
